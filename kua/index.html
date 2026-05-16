@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>天机阁 · 仙缘问卜</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config={theme:{extend:{colors:{xian:'#7ec8e3','xian-dark':'#4a9ecc',gold:'#c9a96e',ink:'#0a1628','ink-light':'#5a7a9a'},fontFamily:{kai:['楷体','KaiTi','STKaiti','serif'],song:['宋体','SimSun','STSong','serif'],fangsong:['仿宋','FangSong','STFangsong','serif']}}}}
+    </script>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- 云雾层 -->
+    <div class="cloud-layer">
+        <div class="cloud cloud-1"></div>
+        <div class="cloud cloud-2"></div>
+        <div class="cloud cloud-3"></div>
+        <div class="cloud cloud-4"></div>
+    </div>
+
+    <!-- 灵气粒子 -->
+    <div class="particles" id="particles"></div>
+
+    <!-- 常驻八卦背景（SVG先天八卦图） -->
+    <div class="bagua-bg" id="baguaBg">
+        <svg class="bagua-svg" viewBox="0 0 500 500" fill="none">
+            <!-- 外圈 -->
+            <circle cx="250" cy="250" r="240" stroke="rgba(100,180,255,0.2)" stroke-width="1.5"/>
+            <circle cx="250" cy="250" r="232" stroke="rgba(100,180,255,0.1)" stroke-width="0.8" stroke-dasharray="3 3"/>
+            <!-- 中圈 -->
+            <circle cx="250" cy="250" r="175" stroke="rgba(100,180,255,0.12)" stroke-width="1"/>
+            <circle cx="250" cy="250" r="110" stroke="rgba(201,169,110,0.08)" stroke-width="0.8"/>
+            <!-- 连接线 -->
+            <line x1="250" y1="10" x2="250" y2="490" stroke="rgba(100,180,255,0.04)" stroke-width="0.5"/>
+            <line x1="10" y1="250" x2="490" y2="250" stroke="rgba(100,180,255,0.04)" stroke-width="0.5"/>
+            <line x1="81" y1="81" x2="419" y2="419" stroke="rgba(100,180,255,0.04)" stroke-width="0.5"/>
+            <line x1="419" y1="81" x2="81" y2="419" stroke="rgba(100,180,255,0.04)" stroke-width="0.5"/>
+            <!-- 太极图（阴阳鱼） -->
+            <g transform="translate(250,250)">
+                <!-- 外圈 -->
+                <circle cx="0" cy="0" r="50" stroke="rgba(100,180,255,0.3)" stroke-width="2" fill="none"/>
+                <!-- 阳（白/亮）半 - 右半 -->
+                <path d="M0,-50 A50,50 0 0,1 0,50 A25,25 0 0,1 0,0 A25,25 0 0,0 0,-50 Z" fill="rgba(100,180,255,0.15)"/>
+                <!-- 阴（黑/暗）半 - 左半 -->
+                <path d="M0,-50 A50,50 0 0,0 0,50 A25,25 0 0,0 0,0 A25,25 0 0,1 0,-50 Z" fill="rgba(6,14,26,0.6)"/>
+                <!-- 阳中阴眼（白半中的黑点） -->
+                <circle cx="0" cy="25" r="7" fill="rgba(6,14,26,0.7)"/>
+                <!-- 阴中阳眼（黑半中的白点） -->
+                <circle cx="0" cy="-25" r="7" fill="rgba(100,180,255,0.4)"/>
+            </g>
+            <!-- 乾 南（上）-->
+            <g transform="translate(250,38)"><rect x="-16" y="-10" width="32" height="3.5" rx="1" fill="rgba(100,180,255,0.4)"/><rect x="-16" y="-3" width="32" height="3.5" rx="1" fill="rgba(100,180,255,0.4)"/><rect x="-16" y="4" width="32" height="3.5" rx="1" fill="rgba(100,180,255,0.4)"/><text x="0" y="24" text-anchor="middle" font-family="KaiTi,STKaiti,serif" font-size="12" fill="rgba(100,180,255,0.35)">乾</text></g>
+            <!-- 兑 东南（右上）-->
+            <g transform="translate(408,92)"><rect x="-16" y="-10" width="32" height="3.5" rx="1" fill="rgba(100,180,255,0.4)"/><rect x="-16" y="-3" width="32" height="3.5" rx="1" fill="rgba(100,180,255,0.4)"/><rect x="-14" y="4" width="12" height="3.5" rx="1" fill="rgba(100,180,255,0.4)"/><rect x="2" y="4" width="12" height="3.5" rx="1" fill="rgba(100,180,255,0.4)"/><text x="0" y="24" text-anchor="middle" font-family="KaiTi,STKaiti,serif" font-size="12" fill="rgba(100,180,255,0.35)">兑</text></g>
+            <!-- 离 东（右）-->
+            <g transform="translate(462,250)"><rect x="-16" y="-10" width="32" height="3.5" rx="1" fill="rgba(100,180,255,0.4)"/><rect x="-14" y="-3" width="12" height="3.5" rx="1" fill="rgba(100,180,255,0.4)"/><rect x="2" y="-3" width="12" height="3.5" rx="1" fill="rgba(100,180,255,0.4)"/><rect x="-16" y="4" width="32" height="3.5" rx="1" fill="rgba(100,180,255,0.4)"/><text x="0" y="24" text-anchor="middle" font-family="KaiTi,STKaiti,serif" font-size="12" fill="rgba(100,180,255,0.35)">离</text></g>
+            <!-- 震 东北（右下）-->
+            <g transform="translate(408,408)"><rect x="-14" y="-10" width="12" height="3.5" rx="1" fill="rgba(100,180,255,0.4)"/><rect x="2" y="-10" width="12" height="3.5" rx="1" fill="rgba(100,180,255,0.4)"/><rect x="-14" y="-3" width="12" height="3.5" rx="1" fill="rgba(100,180,255,0.4)"/><rect x="2" y="-3" width="12" height="3.5" rx="1" fill="rgba(100,180,255,0.4)"/><rect x="-16" y="4" width="32" height="3.5" rx="1" fill="rgba(100,180,255,0.4)"/><text x="0" y="24" text-anchor="middle" font-family="KaiTi,STKaiti,serif" font-size="12" fill="rgba(100,180,255,0.35)">震</text></g>
+            <!-- 坤 北（下）-->
+            <g transform="translate(250,462)"><rect x="-14" y="-10" width="12" height="3.5" rx="1" fill="rgba(100,180,255,0.4)"/><rect x="2" y="-10" width="12" height="3.5" rx="1" fill="rgba(100,180,255,0.4)"/><rect x="-14" y="-3" width="12" height="3.5" rx="1" fill="rgba(100,180,255,0.4)"/><rect x="2" y="-3" width="12" height="3.5" rx="1" fill="rgba(100,180,255,0.4)"/><rect x="-14" y="4" width="12" height="3.5" rx="1" fill="rgba(100,180,255,0.4)"/><rect x="2" y="4" width="12" height="3.5" rx="1" fill="rgba(100,180,255,0.4)"/><text x="0" y="24" text-anchor="middle" font-family="KaiTi,STKaiti,serif" font-size="12" fill="rgba(100,180,255,0.35)">坤</text></g>
+            <!-- 艮 西南（左下）-->
+            <g transform="translate(92,408)"><rect x="-16" y="-10" width="32" height="3.5" rx="1" fill="rgba(100,180,255,0.4)"/><rect x="-14" y="-3" width="12" height="3.5" rx="1" fill="rgba(100,180,255,0.4)"/><rect x="2" y="-3" width="12" height="3.5" rx="1" fill="rgba(100,180,255,0.4)"/><rect x="-14" y="4" width="12" height="3.5" rx="1" fill="rgba(100,180,255,0.4)"/><rect x="2" y="4" width="12" height="3.5" rx="1" fill="rgba(100,180,255,0.4)"/><text x="0" y="24" text-anchor="middle" font-family="KaiTi,STKaiti,serif" font-size="12" fill="rgba(100,180,255,0.35)">艮</text></g>
+            <!-- 坎 西（左）-->
+            <g transform="translate(38,250)"><rect x="-14" y="-10" width="12" height="3.5" rx="1" fill="rgba(100,180,255,0.4)"/><rect x="2" y="-10" width="12" height="3.5" rx="1" fill="rgba(100,180,255,0.4)"/><rect x="-16" y="-3" width="32" height="3.5" rx="1" fill="rgba(100,180,255,0.4)"/><rect x="-14" y="4" width="12" height="3.5" rx="1" fill="rgba(100,180,255,0.4)"/><rect x="2" y="4" width="12" height="3.5" rx="1" fill="rgba(100,180,255,0.4)"/><text x="0" y="24" text-anchor="middle" font-family="KaiTi,STKaiti,serif" font-size="12" fill="rgba(100,180,255,0.35)">坎</text></g>
+            <!-- 巽 西北（左上）-->
+            <g transform="translate(92,92)"><rect x="-16" y="-10" width="32" height="3.5" rx="1" fill="rgba(100,180,255,0.4)"/><rect x="-16" y="-3" width="32" height="3.5" rx="1" fill="rgba(100,180,255,0.4)"/><rect x="-14" y="4" width="12" height="3.5" rx="1" fill="rgba(100,180,255,0.4)"/><rect x="2" y="4" width="12" height="3.5" rx="1" fill="rgba(100,180,255,0.4)"/><text x="0" y="24" text-anchor="middle" font-family="KaiTi,STKaiti,serif" font-size="12" fill="rgba(100,180,255,0.35)">巽</text></g>
+        </svg>
+    </div>
+
+    <!-- 开机动画（SVG先天八卦图） -->
+    <div id="bootOverlay" class="boot-overlay">
+        <div class="boot-bagua">
+            <svg class="boot-svg" viewBox="0 0 500 500" fill="none">
+                <!-- 外圈 -->
+                <circle cx="250" cy="250" r="240" stroke="rgba(100,180,255,0.5)" stroke-width="2"/>
+                <circle cx="250" cy="250" r="232" stroke="rgba(100,180,255,0.25)" stroke-width="1" stroke-dasharray="4 4"/>
+                <!-- 中圈 -->
+                <circle cx="250" cy="250" r="175" stroke="rgba(100,180,255,0.3)" stroke-width="1.5"/>
+                <circle cx="250" cy="250" r="110" stroke="rgba(201,169,110,0.2)" stroke-width="1"/>
+                <!-- 连接线 -->
+                <line x1="250" y1="10" x2="250" y2="490" stroke="rgba(100,180,255,0.08)" stroke-width="0.5"/>
+                <line x1="10" y1="250" x2="490" y2="250" stroke="rgba(100,180,255,0.08)" stroke-width="0.5"/>
+                <line x1="81" y1="81" x2="419" y2="419" stroke="rgba(100,180,255,0.08)" stroke-width="0.5"/>
+                <line x1="419" y1="81" x2="81" y2="419" stroke="rgba(100,180,255,0.08)" stroke-width="0.5"/>
+                <!-- 太极图（阴阳鱼） -->
+                <g transform="translate(250,250)">
+                    <!-- 外圈 -->
+                    <circle cx="0" cy="0" r="55" stroke="rgba(100,180,255,0.4)" stroke-width="2" fill="none"/>
+                    <!-- 阳（白/亮）半 - 右半 -->
+                    <path d="M0,-55 A55,55 0 0,1 0,55 A27.5,27.5 0 0,1 0,0 A27.5,27.5 0 0,0 0,-55 Z" fill="rgba(100,180,255,0.2)"/>
+                    <!-- 阴（黑/暗）半 - 左半 -->
+                    <path d="M0,-55 A55,55 0 0,0 0,55 A27.5,27.5 0 0,0 0,0 A27.5,27.5 0 0,1 0,-55 Z" fill="rgba(6,14,26,0.7)"/>
+                    <!-- 阳中阴眼（白半中的黑点） -->
+                    <circle cx="0" cy="27" r="8" fill="rgba(6,14,26,0.8)"/>
+                    <!-- 阴中阳眼（黑半中的白点） -->
+                    <circle cx="0" cy="-27" r="8" fill="rgba(100,180,255,0.5)"/>
+                </g>
+                <!-- 乾 -->
+                <g transform="translate(250,35)"><rect x="-18" y="-12" width="36" height="4" rx="1" fill="rgba(100,180,255,0.7)"/><rect x="-18" y="-4" width="36" height="4" rx="1" fill="rgba(100,180,255,0.7)"/><rect x="-18" y="4" width="36" height="4" rx="1" fill="rgba(100,180,255,0.7)"/><text x="0" y="28" text-anchor="middle" font-family="KaiTi,STKaiti,serif" font-size="14" fill="rgba(100,180,255,0.6)">乾</text></g>
+                <!-- 兑 -->
+                <g transform="translate(410,90)"><rect x="-18" y="-12" width="36" height="4" rx="1" fill="rgba(100,180,255,0.7)"/><rect x="-18" y="-4" width="36" height="4" rx="1" fill="rgba(100,180,255,0.7)"/><rect x="-16" y="4" width="14" height="4" rx="1" fill="rgba(100,180,255,0.7)"/><rect x="2" y="4" width="14" height="4" rx="1" fill="rgba(100,180,255,0.7)"/><text x="0" y="28" text-anchor="middle" font-family="KaiTi,STKaiti,serif" font-size="14" fill="rgba(100,180,255,0.6)">兑</text></g>
+                <!-- 离 -->
+                <g transform="translate(465,250)"><rect x="-18" y="-12" width="36" height="4" rx="1" fill="rgba(100,180,255,0.7)"/><rect x="-16" y="-4" width="14" height="4" rx="1" fill="rgba(100,180,255,0.7)"/><rect x="2" y="-4" width="14" height="4" rx="1" fill="rgba(100,180,255,0.7)"/><rect x="-18" y="4" width="36" height="4" rx="1" fill="rgba(100,180,255,0.7)"/><text x="0" y="28" text-anchor="middle" font-family="KaiTi,STKaiti,serif" font-size="14" fill="rgba(100,180,255,0.6)">离</text></g>
+                <!-- 震 -->
+                <g transform="translate(410,410)"><rect x="-16" y="-12" width="14" height="4" rx="1" fill="rgba(100,180,255,0.7)"/><rect x="2" y="-12" width="14" height="4" rx="1" fill="rgba(100,180,255,0.7)"/><rect x="-16" y="-4" width="14" height="4" rx="1" fill="rgba(100,180,255,0.7)"/><rect x="2" y="-4" width="14" height="4" rx="1" fill="rgba(100,180,255,0.7)"/><rect x="-18" y="4" width="36" height="4" rx="1" fill="rgba(100,180,255,0.7)"/><text x="0" y="28" text-anchor="middle" font-family="KaiTi,STKaiti,serif" font-size="14" fill="rgba(100,180,255,0.6)">震</text></g>
+                <!-- 坤 -->
+                <g transform="translate(250,465)"><rect x="-16" y="-12" width="14" height="4" rx="1" fill="rgba(100,180,255,0.7)"/><rect x="2" y="-12" width="14" height="4" rx="1" fill="rgba(100,180,255,0.7)"/><rect x="-16" y="-4" width="14" height="4" rx="1" fill="rgba(100,180,255,0.7)"/><rect x="2" y="-4" width="14" height="4" rx="1" fill="rgba(100,180,255,0.7)"/><rect x="-16" y="4" width="14" height="4" rx="1" fill="rgba(100,180,255,0.7)"/><rect x="2" y="4" width="14" height="4" rx="1" fill="rgba(100,180,255,0.7)"/><text x="0" y="28" text-anchor="middle" font-family="KaiTi,STKaiti,serif" font-size="14" fill="rgba(100,180,255,0.6)">坤</text></g>
+                <!-- 艮 -->
+                <g transform="translate(90,410)"><rect x="-18" y="-12" width="36" height="4" rx="1" fill="rgba(100,180,255,0.7)"/><rect x="-16" y="-4" width="14" height="4" rx="1" fill="rgba(100,180,255,0.7)"/><rect x="2" y="-4" width="14" height="4" rx="1" fill="rgba(100,180,255,0.7)"/><rect x="-16" y="4" width="14" height="4" rx="1" fill="rgba(100,180,255,0.7)"/><rect x="2" y="4" width="14" height="4" rx="1" fill="rgba(100,180,255,0.7)"/><text x="0" y="28" text-anchor="middle" font-family="KaiTi,STKaiti,serif" font-size="14" fill="rgba(100,180,255,0.6)">艮</text></g>
+                <!-- 坎 -->
+                <g transform="translate(35,250)"><rect x="-16" y="-12" width="14" height="4" rx="1" fill="rgba(100,180,255,0.7)"/><rect x="2" y="-12" width="14" height="4" rx="1" fill="rgba(100,180,255,0.7)"/><rect x="-18" y="-4" width="36" height="4" rx="1" fill="rgba(100,180,255,0.7)"/><rect x="-16" y="4" width="14" height="4" rx="1" fill="rgba(100,180,255,0.7)"/><rect x="2" y="4" width="14" height="4" rx="1" fill="rgba(100,180,255,0.7)"/><text x="0" y="28" text-anchor="middle" font-family="KaiTi,STKaiti,serif" font-size="14" fill="rgba(100,180,255,0.6)">坎</text></g>
+                <!-- 巽 -->
+                <g transform="translate(90,90)"><rect x="-18" y="-12" width="36" height="4" rx="1" fill="rgba(100,180,255,0.7)"/><rect x="-18" y="-4" width="36" height="4" rx="1" fill="rgba(100,180,255,0.7)"/><rect x="-16" y="4" width="14" height="4" rx="1" fill="rgba(100,180,255,0.7)"/><rect x="2" y="4" width="14" height="4" rx="1" fill="rgba(100,180,255,0.7)"/><text x="0" y="28" text-anchor="middle" font-family="KaiTi,STKaiti,serif" font-size="14" fill="rgba(100,180,255,0.6)">巽</text></g>
+            </svg>
+            <!-- 金光爆发 -->
+            <div class="boot-burst"></div>
+        </div>
+    </div>
+
+    <!-- 赠签提示（仅首次访问触发） -->
+    <div id="giftPrompt" class="gift-prompt">
+        <div class="gift-box">
+            <div class="gift-title">仙 缘 赠 签</div>
+            <div class="gift-sub">阁下踏足此间，仙缘已至<br>特赠一签</div>
+            <button class="gift-btn" onclick="App.acceptGift()">接受仙缘</button>
+        </div>
+    </div>
+
+    <!-- 占卜输入弹窗 -->
+    <div id="askModal" class="ask-modal">
+        <div class="ask-box">
+            <div class="ask-title">随 心 一 问</div>
+            <input type="text" id="askInput" class="ask-input" placeholder="请说出你的疑虑..." maxlength="200">
+            <div class="ask-actions">
+                <button class="btn-ghost" onclick="App.closeAsk()">取消</button>
+                <button class="btn-primary" onclick="App.submitAsk()">确认占卜</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 导航栏 -->
+    <nav class="nav-bar">
+        <div class="nav-inner">
+            <span class="nav-logo" onclick="App.goHome()">天机阁</span>
+            <div class="nav-right">
+                <button onclick="App.showSettings()" class="nav-icon-btn" title="设置">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.066 2.573c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.573 1.066c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.066-2.573c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
+                </button>
+                <button onclick="App.showHistory()" class="nav-icon-btn" title="历史记录">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ===== 主页 ===== -->
+    <section id="pageHome" class="page active">
+        <div class="home-page">
+            <h1 class="home-title">天 机 阁</h1>
+            <p class="home-sub">仙 缘 问 卜</p>
+            <p style="font-family:仿宋,FangSong,STFangsong,serif;font-size:.85rem;color:rgba(100,180,255,.35);letter-spacing:.3rem;margin-bottom:3rem;text-align:center">踏入此间，皆是仙缘</p>
+            <div class="home-entries">
+                <div class="home-entry" onclick="App.navigate('daily')">
+                    <div class="home-entry-icon">☯</div>
+                    <div class="home-entry-title">每日一签</div>
+                    <div class="home-entry-desc">诚心求问 · 指点迷津</div>
+                </div>
+                <div class="home-entry" onclick="App.navigate('suiwen')">
+                    <div class="home-entry-icon">☰</div>
+                    <div class="home-entry-title">随心一问</div>
+                    <div class="home-entry-desc">八卦推演 · 答疑解惑</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== 每日一签 ===== -->
+    <section id="pageDaily" class="page">
+        <div class="qian-page">
+            <div class="qian-card">
+                <div class="qian-title">每 日 一 签</div>
+                <div class="qian-sub">心诚则灵 · 每日一签</div>
+                <div class="qian-divider"></div>
+
+                <div class="qiantong-area">
+                    <div id="qiantong" class="qiantong">
+                        <div class="sticks">
+                            <div class="stick" style="left:16px;transform:rotate(-12deg)"></div>
+                            <div class="stick" style="left:28px;transform:rotate(-4deg)"></div>
+                            <div class="stick" style="left:40px;transform:rotate(2deg)"></div>
+                            <div class="stick" style="left:52px;transform:rotate(9deg)"></div>
+                            <div class="stick" style="left:64px;transform:rotate(16deg)"></div>
+                        </div>
+                        <div class="tong-body"></div>
+                        <div id="poppedStick" class="popped-stick"></div>
+                    </div>
+                </div>
+
+                <button id="btnDraw" onclick="Daily.draw()" class="btn-primary mb-3">
+                    <span id="btnDrawText">诚心求签</span>
+                </button>
+                <div id="todayDone" class="hidden">
+                    <p style="font-family:宋体;font-size:.85rem;color:rgba(100,180,255,.4);margin-bottom:.8rem">今日已求签</p>
+                    <button onclick="Daily.showToday()" class="btn-ghost">查看今日签文</button>
+                </div>
+
+                <div style="margin-top:2rem;padding-top:1.5rem;border-top:1px solid rgba(100,180,255,.08)">
+                    <button onclick="Daily.showHistory()" style="background:none;border:none;color:rgba(100,180,255,.4);font-family:宋体;font-size:.8rem;cursor:pointer">查看历史签文 →</button>
+                </div>
+            </div>
+        </div>
+        <button class="btn-back" onclick="App.goHome()">
+            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"></path></svg>
+            返回主页
+        </button>
+    </section>
+
+    <!-- ===== 随心一问（八卦布局） ===== -->
+    <section id="pageSuiwen" class="page">
+        <div class="suiwen-page">
+            <div style="text-align:center;margin-bottom:2rem">
+                <div style="font-family:楷体;font-size:1.6rem;color:rgba(100,180,255,.9);letter-spacing:.4rem">随心一问</div>
+                <div style="font-family:宋体;font-size:.8rem;color:rgba(100,180,255,.4);margin-top:.3rem">心有所问 · 卦有所答</div>
+            </div>
+
+            <div class="bagua-layout">
+                <!-- 八卦连线 -->
+                <div class="bagua-lines">
+                    <div class="bagua-line" style="transform:rotate(0deg)"></div>
+                    <div class="bagua-line" style="transform:rotate(45deg)"></div>
+                    <div class="bagua-line" style="transform:rotate(90deg)"></div>
+                    <div class="bagua-line" style="transform:rotate(135deg)"></div>
+                </div>
+
+                <!-- 中间占卜按钮 -->
+                <button class="zhong-btn" onclick="App.openAsk()">占</button>
+
+                <!-- 灵气扩散特效容器 -->
+                <div class="qi-burst" id="qiBurst"></div>
+
+                <!-- 八卦方位按钮 -->
+                <div class="gua-btn gua-pos-0" onclick="App.navigate('gua')">
+                    <div class="gua-btn-icon">☰</div>
+                    <div class="gua-btn-text">数字测算</div>
+                </div>
+                <div class="gua-btn gua-pos-1" onclick="App.navigate('bazi')">
+                    <div class="gua-btn-icon">㊣</div>
+                    <div class="gua-btn-text">八字简测</div>
+                </div>
+                <div class="gua-btn gua-pos-2" onclick="App.navigate('marriage')">
+                    <div class="gua-btn-icon">囍</div>
+                    <div class="gua-btn-text">姻缘合盘</div>
+                </div>
+                <div class="gua-btn gua-pos-3" onclick="App.navigate('career')">
+                    <div class="gua-btn-icon">☰</div>
+                    <div class="gua-btn-text">事业运势</div>
+                </div>
+                <div class="gua-btn gua-pos-4" onclick="App.navigate('yearly')">
+                    <div class="gua-btn-icon">岁</div>
+                    <div class="gua-btn-text">流年占卜</div>
+                </div>
+                <div class="gua-btn gua-pos-5" onclick="App.navigate('study')">
+                    <div class="gua-btn-icon">文</div>
+                    <div class="gua-btn-text">学业前程</div>
+                </div>
+                <div class="gua-btn gua-pos-6" onclick="App.navigate('health')">
+                    <div class="gua-btn-icon">寿</div>
+                    <div class="gua-btn-text">健康运势</div>
+                </div>
+                <div class="gua-btn gua-pos-7" onclick="App.navigate('choice')">
+                    <div class="gua-btn-icon">决</div>
+                    <div class="gua-btn-text">抉择解惑</div>
+                </div>
+            </div>
+        </div>
+        <button class="btn-back" onclick="App.goHome()">
+            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"></path></svg>
+            返回主页
+        </button>
+    </section>
+
+    <!-- ===== 数字起卦 ===== -->
+    <section id="pageGua" class="page">
+        <div class="calc-page">
+            <div class="calc-card">
+                <div class="calc-title">数字起卦</div>
+                <div class="calc-sub">梅花易数 · 心动则卦动</div>
+                <div class="qian-divider" style="margin-bottom:1.5rem"></div>
+                <form id="guaForm" onsubmit="return Gua.submit(event)" class="space-y-5">
+                    <div class="form-group">
+                        <label class="form-label">起卦方式</label>
+                        <div class="flex gap-3">
+                            <label class="radio-card flex-1"><input type="radio" name="guaMode" value="auto" checked onchange="Gua.toggleMode()"><span class="radio-card-inner"><span class="font-kai text-sm" style="color:rgba(100,180,255,.8)">随机起卦</span><span class="font-song text-xs mt-0.5" style="color:rgba(100,180,255,.4)">天意随机</span></span></label>
+                            <label class="radio-card flex-1"><input type="radio" name="guaMode" value="manual" onchange="Gua.toggleMode()"><span class="radio-card-inner"><span class="font-kai text-sm" style="color:rgba(100,180,255,.8)">心念起卦</span><span class="font-song text-xs mt-0.5" style="color:rgba(100,180,255,.4)">自行输入</span></span></label>
+                        </div>
+                    </div>
+                    <div id="guaManualInput" class="form-group hidden">
+                        <label class="form-label">请输入数字（1-999）</label>
+                        <input type="number" id="guaNumber" class="form-input" min="1" max="999" placeholder="心中默念，诚心输入...">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">所问之事（选填）</label>
+                        <input type="text" id="guaQuestion" class="form-input" placeholder="如：近期投资是否顺利？">
+                    </div>
+                    <div class="text-center">
+                        <button type="button" onclick="Gua.doRandom()" class="btn-ghost mb-3">诚心掷数</button>
+                        <div id="guaRandomResult" class="hidden mb-3">
+                            <div style="display:inline-block;padding:.6rem 1.2rem;background:rgba(100,180,255,.05);border-radius:.5rem;border:1px solid rgba(100,180,255,.15)">
+                                <span style="font-family:宋体;font-size:.85rem;color:rgba(100,180,255,.5)">天意所指：</span>
+                                <span id="guaRandomNumber" class="font-kai text-2xl mx-2" style="color:rgba(100,180,255,.9)"></span>
+                            </div>
+                        </div>
+                        <button type="submit" id="btnGuaSubmit" class="btn-primary w-full hidden">开始解卦</button>
+                    </div>
+                </form>
+                <div style="margin-top:2rem;padding-top:1.5rem;border-top:1px solid rgba(100,180,255,.08);text-align:center">
+                    <button onclick="Gua.showHistory()" style="background:none;border:none;color:rgba(100,180,255,.4);font-family:宋体;font-size:.8rem;cursor:pointer">查看历史记录 →</button>
+                </div>
+            </div>
+        </div>
+        <button class="btn-back" onclick="App.navigate('suiwen')">
+            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"></path></svg>
+            返回
+        </button>
+    </section>
+
+    <!-- ===== 八字简测 ===== -->
+    <section id="pageBazi" class="page">
+        <div class="calc-page">
+            <div class="calc-card">
+                <div class="calc-title">八字简测</div>
+                <div class="calc-sub">四柱推命 · 知命改运</div>
+                <div class="qian-divider" style="margin-bottom:1.5rem"></div>
+                <form id="baziForm" onsubmit="return Bazi.submit(event)" class="space-y-4">
+                    <div class="grid grid-cols-2 gap-3">
+                        <div class="form-group"><label class="form-label">出生年份</label><input type="number" id="baziYear" class="form-input" placeholder="1990" min="1920" max="2030" required></div>
+                        <div class="form-group"><label class="form-label">出生月份</label><select id="baziMonth" class="form-input" required><option value="">请选择</option><script>document.write(Array.from({length:12},(_,i)=>`<option value="${i+1}">${i+1}月</option>`).join(''))</script></select></div>
+                    </div>
+                    <div class="grid grid-cols-2 gap-3">
+                        <div class="form-group"><label class="form-label">出生日期</label><input type="number" id="baziDay" class="form-input" placeholder="15" min="1" max="31" required></div>
+                        <div class="form-group"><label class="form-label">出生时辰</label><select id="baziHour" class="form-input" required><option value="">请选择</option><option value="子时(23-01)">子时</option><option value="丑时(01-03)">丑时</option><option value="寅时(03-05)">寅时</option><option value="卯时(05-07)">卯时</option><option value="辰时(07-09)">辰时</option><option value="巳时(09-11)">巳时</option><option value="午时(11-13)">午时</option><option value="未时(13-15)">未时</option><option value="申时(15-17)">申时</option><option value="酉时(17-19)">酉时</option><option value="戌时(19-21)">戌时</option><option value="亥时(21-23)">亥时</option></select></div>
+                    </div>
+                    <div class="form-group"><label class="form-label">性别</label><div class="flex gap-4"><label class="flex items-center gap-2 cursor-pointer"><input type="radio" name="baziGender" value="男" class="form-radio" required><span class="font-song text-sm" style="color:rgba(100,180,255,.6)">乾造（男）</span></label><label class="flex items-center gap-2 cursor-pointer"><input type="radio" name="baziGender" value="女" class="form-radio"><span class="font-song text-sm" style="color:rgba(100,180,255,.6)">坤造（女）</span></label></div></div>
+                    <button type="submit" class="btn-primary w-full">开始测算</button>
+                </form>
+                <div style="margin-top:2rem;padding-top:1.5rem;border-top:1px solid rgba(100,180,255,.08);text-align:center"><button onclick="Bazi.showHistory()" style="background:none;border:none;color:rgba(100,180,255,.4);font-family:宋体;font-size:.8rem;cursor:pointer">查看历史记录 →</button></div>
+            </div>
+        </div>
+        <button class="btn-back" onclick="App.navigate('suiwen')"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"></path></svg>返回</button>
+    </section>
+
+    <!-- ===== 姻缘测算 ===== -->
+    <section id="pageMarriage" class="page">
+        <div class="calc-page">
+            <div class="calc-card">
+                <div class="calc-title">姻缘合盘</div>
+                <div class="calc-sub">鸳鸯合婚 · 百年好合</div>
+                <div class="qian-divider" style="margin-bottom:1.5rem"></div>
+                <form id="marriageForm" onsubmit="return Marriage.submit(event)" class="space-y-4">
+                    <div style="padding:.8rem;border:1px solid rgba(100,180,255,.1);border-radius:.5rem">
+                        <div class="font-kai text-sm text-center mb-2" style="color:rgba(100,180,255,.7)">男方信息</div>
+                        <div class="grid grid-cols-2 gap-2">
+                            <div class="form-group"><label class="form-label">出生年份</label><input type="number" id="mYear" class="form-input" placeholder="1990" min="1920" max="2030" required></div>
+                            <div class="form-group"><label class="form-label">出生月份</label><select id="mMonth" class="form-input" required><option value="">请选择</option><script>document.write(Array.from({length:12},(_,i)=>`<option value="${i+1}">${i+1}月</option>`).join(''))</script></select></div>
+                            <div class="form-group"><label class="form-label">出生日期</label><input type="number" id="mDay" class="form-input" placeholder="15" min="1" max="31" required></div>
+                            <div class="form-group"><label class="form-label">出生时辰</label><select id="mHour" class="form-input" required><option value="">请选择</option><option value="子时">子时</option><option value="丑时">丑时</option><option value="寅时">寅时</option><option value="卯时">卯时</option><option value="辰时">辰时</option><option value="巳时">巳时</option><option value="午时">午时</option><option value="未时">未时</option><option value="申时">申时</option><option value="酉时">酉时</option><option value="戌时">戌时</option><option value="亥时">亥时</option></select></div>
+                        </div>
+                    </div>
+                    <div style="padding:.8rem;border:1px solid rgba(100,180,255,.1);border-radius:.5rem">
+                        <div class="font-kai text-sm text-center mb-2" style="color:rgba(100,180,255,.7)">女方信息</div>
+                        <div class="grid grid-cols-2 gap-2">
+                            <div class="form-group"><label class="form-label">出生年份</label><input type="number" id="fYear" class="form-input" placeholder="1992" min="1920" max="2030" required></div>
+                            <div class="form-group"><label class="form-label">出生月份</label><select id="fMonth" class="form-input" required><option value="">请选择</option><script>document.write(Array.from({length:12},(_,i)=>`<option value="${i+1}">${i+1}月</option>`).join(''))</script></select></div>
+                            <div class="form-group"><label class="form-label">出生日期</label><input type="number" id="fDay" class="form-input" placeholder="20" min="1" max="31" required></div>
+                            <div class="form-group"><label class="form-label">出生时辰</label><select id="fHour" class="form-input" required><option value="">请选择</option><option value="子时">子时</option><option value="丑时">丑时</option><option value="寅时">寅时</option><option value="卯时">卯时</option><option value="辰时">辰时</option><option value="巳时">巳时</option><option value="午时">午时</option><option value="未时">未时</option><option value="申时">申时</option><option value="酉时">酉时</option><option value="戌时">戌时</option><option value="亥时">亥时</option></select></div>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn-primary w-full">合盘测算</button>
+                </form>
+                <div style="margin-top:2rem;padding-top:1.5rem;border-top:1px solid rgba(100,180,255,.08);text-align:center"><button onclick="Marriage.showHistory()" style="background:none;border:none;color:rgba(100,180,255,.4);font-family:宋体;font-size:.8rem;cursor:pointer">查看历史记录 →</button></div>
+            </div>
+        </div>
+        <button class="btn-back" onclick="App.navigate('suiwen')"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"></path></svg>返回</button>
+    </section>
+
+    <!-- ===== 事业运势 ===== -->
+    <section id="pageCareer" class="page">
+        <div class="calc-page">
+            <div class="calc-card">
+                <div class="calc-title">事业运势</div>
+                <div class="calc-sub">前程似锦 · 步步高升</div>
+                <div class="qian-divider" style="margin-bottom:1.5rem"></div>
+                <form id="careerForm" onsubmit="return Career.submit(event)" class="space-y-4">
+                    <div class="grid grid-cols-2 gap-3">
+                        <div class="form-group"><label class="form-label">出生年份</label><input type="number" id="careerYear" class="form-input" placeholder="1990" min="1920" max="2030" required></div>
+                        <div class="form-group"><label class="form-label">出生月份</label><select id="careerMonth" class="form-input" required><option value="">请选择</option><script>document.write(Array.from({length:12},(_,i)=>`<option value="${i+1}">${i+1}月</option>`).join(''))</script></select></div>
+                    </div>
+                    <div class="form-group"><label class="form-label">性别</label><div class="flex gap-4"><label class="flex items-center gap-2 cursor-pointer"><input type="radio" name="careerGender" value="男" class="form-radio" required><span class="font-song text-sm" style="color:rgba(100,180,255,.6)">男</span></label><label class="flex items-center gap-2 cursor-pointer"><input type="radio" name="careerGender" value="女" class="form-radio"><span class="font-song text-sm" style="color:rgba(100,180,255,.6)">女</span></label></div></div>
+                    <div class="form-group"><label class="form-label">当前行业</label><input type="text" id="careerJob" class="form-input" placeholder="如：互联网、教育、金融等"></div>
+                    <div class="form-group"><label class="form-label">想问方向</label><select id="careerDir" class="form-input" required><option value="">请选择</option><option value="整体事业运势">整体事业运势</option><option value="升职加薪">升职加薪</option><option value="跳槽转行">跳槽转行</option><option value="创业经商">创业经商</option><option value="职场人际关系">职场人际关系</option></select></div>
+                    <button type="submit" class="btn-primary w-full">开始测算</button>
+                </form>
+                <div style="margin-top:2rem;padding-top:1.5rem;border-top:1px solid rgba(100,180,255,.08);text-align:center"><button onclick="Career.showHistory()" style="background:none;border:none;color:rgba(100,180,255,.4);font-family:宋体;font-size:.8rem;cursor:pointer">查看历史记录 →</button></div>
+            </div>
+        </div>
+        <button class="btn-back" onclick="App.navigate('suiwen')"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"></path></svg>返回</button>
+    </section>
+
+    <!-- ===== 流年占卜 ===== -->
+    <section id="pageYearly" class="page">
+        <div class="calc-page">
+            <div class="calc-card">
+                <div class="calc-title">流年占卜</div>
+                <div class="calc-sub">岁运交替 · 趋吉避凶</div>
+                <div class="qian-divider" style="margin-bottom:1.5rem"></div>
+                <form id="yearlyForm" onsubmit="return Yearly.submit(event)" class="space-y-4">
+                    <div class="grid grid-cols-2 gap-3">
+                        <div class="form-group"><label class="form-label">出生年份</label><input type="number" id="yearlyYear" class="form-input" placeholder="1990" min="1920" max="2030" required></div>
+                        <div class="form-group"><label class="form-label">出生月份</label><select id="yearlyMonth" class="form-input" required><option value="">请选择</option><script>document.write(Array.from({length:12},(_,i)=>`<option value="${i+1}">${i+1}月</option>`).join(''))</script></select></div>
+                    </div>
+                    <div class="grid grid-cols-2 gap-3">
+                        <div class="form-group"><label class="form-label">出生日期</label><input type="number" id="yearlyDay" class="form-input" placeholder="15" min="1" max="31" required></div>
+                        <div class="form-group"><label class="form-label">性别</label><div class="flex gap-4 mt-1"><label class="flex items-center gap-2 cursor-pointer"><input type="radio" name="yearlyGender" value="男" class="form-radio" required><span class="font-song text-sm" style="color:rgba(100,180,255,.6)">男</span></label><label class="flex items-center gap-2 cursor-pointer"><input type="radio" name="yearlyGender" value="女" class="form-radio"><span class="font-song text-sm" style="color:rgba(100,180,255,.6)">女</span></label></div></div>
+                    </div>
+                    <div class="form-group"><label class="form-label">占卜年份</label><select id="yearlyTarget" class="form-input" required><option value="2025">乙巳年（2025）</option><option value="2026" selected>丙午年（2026）</option></select></div>
+                    <div class="form-group"><label class="form-label">关注领域</label><div class="flex flex-wrap gap-2 mt-1"><label class="check-tag"><input type="checkbox" name="yearlyFocus" value="事业" class="hidden"><span>事业</span></label><label class="check-tag"><input type="checkbox" name="yearlyFocus" value="财运" class="hidden"><span>财运</span></label><label class="check-tag"><input type="checkbox" name="yearlyFocus" value="感情" class="hidden"><span>感情</span></label><label class="check-tag"><input type="checkbox" name="yearlyFocus" value="健康" class="hidden"><span>健康</span></label></div></div>
+                    <button type="submit" class="btn-primary w-full">开始占卜</button>
+                </form>
+                <div style="margin-top:2rem;padding-top:1.5rem;border-top:1px solid rgba(100,180,255,.08);text-align:center"><button onclick="Yearly.showHistory()" style="background:none;border:none;color:rgba(100,180,255,.4);font-family:宋体;font-size:.8rem;cursor:pointer">查看历史记录 →</button></div>
+            </div>
+        </div>
+        <button class="btn-back" onclick="App.navigate('suiwen')"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"></path></svg>返回</button>
+    </section>
+
+    <!-- ===== 学业前程 ===== -->
+    <section id="pageStudy" class="page">
+        <div class="calc-page">
+            <div class="calc-card">
+                <div class="calc-title">学业前程</div>
+                <div class="calc-sub">金榜题名 · 学有所成</div>
+                <div class="qian-divider" style="margin-bottom:1.5rem"></div>
+                <form id="studyForm" onsubmit="return Study.submit(event)" class="space-y-4">
+                    <div class="grid grid-cols-2 gap-3">
+                        <div class="form-group"><label class="form-label">出生年份</label><input type="number" id="studyYear" class="form-input" placeholder="2005" min="1920" max="2030" required></div>
+                        <div class="form-group"><label class="form-label">出生月份</label><select id="studyMonth" class="form-input" required><option value="">请选择</option><script>document.write(Array.from({length:12},(_,i)=>`<option value="${i+1}">${i+1}月</option>`).join(''))</script></select></div>
+                    </div>
+                    <div class="form-group"><label class="form-label">性别</label><div class="flex gap-4"><label class="flex items-center gap-2 cursor-pointer"><input type="radio" name="studyGender" value="男" class="form-radio" required><span class="font-song text-sm" style="color:rgba(100,180,255,.6)">男</span></label><label class="flex items-center gap-2 cursor-pointer"><input type="radio" name="studyGender" value="女" class="form-radio"><span class="font-song text-sm" style="color:rgba(100,180,255,.6)">女</span></label></div></div>
+                    <div class="form-group"><label class="form-label">当前阶段</label><select id="studyLevel" class="form-input" required><option value="">请选择</option><option value="中考">中考</option><option value="高考">高考</option><option value="考研">考研</option><option value="考公/考编">考公/考编</option><option value="出国留学">出国留学</option><option value="其他考试">其他考试</option></select></div>
+                    <div class="form-group"><label class="form-label">想问方向</label><select id="studyDir" class="form-input" required><option value="">请选择</option><option value="考试运势">考试运势</option><option value="学业发展">学业发展</option><option value="专业选择">专业选择</option><option value="升学前景">升学前景</option></select></div>
+                    <button type="submit" class="btn-primary w-full">开始测算</button>
+                </form>
+                <div style="margin-top:2rem;padding-top:1.5rem;border-top:1px solid rgba(100,180,255,.08);text-align:center"><button onclick="Study.showHistory()" style="background:none;border:none;color:rgba(100,180,255,.4);font-family:宋体;font-size:.8rem;cursor:pointer">查看历史记录 →</button></div>
+            </div>
+        </div>
+        <button class="btn-back" onclick="App.navigate('suiwen')"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"></path></svg>返回</button>
+    </section>
+
+    <!-- ===== 健康运势 ===== -->
+    <section id="pageHealth" class="page">
+        <div class="calc-page">
+            <div class="calc-card">
+                <div class="calc-title">健康运势</div>
+                <div class="calc-sub">身心安康 · 福寿绵长</div>
+                <div class="qian-divider" style="margin-bottom:1.5rem"></div>
+                <form id="healthForm" onsubmit="return Health.submit(event)" class="space-y-4">
+                    <div class="grid grid-cols-2 gap-3">
+                        <div class="form-group"><label class="form-label">出生年份</label><input type="number" id="healthYear" class="form-input" placeholder="1990" min="1920" max="2030" required></div>
+                        <div class="form-group"><label class="form-label">出生月份</label><select id="healthMonth" class="form-input" required><option value="">请选择</option><script>document.write(Array.from({length:12},(_,i)=>`<option value="${i+1}">${i+1}月</option>`).join(''))</script></select></div>
+                    </div>
+                    <div class="grid grid-cols-2 gap-3">
+                        <div class="form-group"><label class="form-label">出生日期</label><input type="number" id="healthDay" class="form-input" placeholder="15" min="1" max="31" required></div>
+                        <div class="form-group"><label class="form-label">性别</label><div class="flex gap-4 mt-1"><label class="flex items-center gap-2 cursor-pointer"><input type="radio" name="healthGender" value="男" class="form-radio" required><span class="font-song text-sm" style="color:rgba(100,180,255,.6)">男</span></label><label class="flex items-center gap-2 cursor-pointer"><input type="radio" name="healthGender" value="女" class="form-radio"><span class="font-song text-sm" style="color:rgba(100,180,255,.6)">女</span></label></div></div>
+                    </div>
+                    <div class="form-group"><label class="form-label">关注方面</label><select id="healthFocus" class="form-input" required><option value="">请选择</option><option value="整体健康运势">整体健康运势</option><option value="身体隐患排查">身体隐患排查</option><option value="养生调理建议">养生调理建议</option><option value="意外灾厄防范">意外灾厄防范</option></select></div>
+                    <button type="submit" class="btn-primary w-full">开始测算</button>
+                </form>
+                <div style="margin-top:2rem;padding-top:1.5rem;border-top:1px solid rgba(100,180,255,.08);text-align:center"><button onclick="Health.showHistory()" style="background:none;border:none;color:rgba(100,180,255,.4);font-family:宋体;font-size:.8rem;cursor:pointer">查看历史记录 →</button></div>
+            </div>
+        </div>
+        <button class="btn-back" onclick="App.navigate('suiwen')"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"></path></svg>返回</button>
+    </section>
+
+    <!-- ===== 抉择解惑 ===== -->
+    <section id="pageChoice" class="page">
+        <div class="calc-page">
+            <div class="calc-card">
+                <div class="calc-title">抉择解惑</div>
+                <div class="calc-sub">进退两难 · 卦指迷津</div>
+                <div class="qian-divider" style="margin-bottom:1.5rem"></div>
+                <form id="choiceForm" onsubmit="return Choice.submit(event)" class="space-y-4">
+                    <div class="grid grid-cols-2 gap-3">
+                        <div class="form-group"><label class="form-label">出生年份</label><input type="number" id="choiceYear" class="form-input" placeholder="1990" min="1920" max="2030" required></div>
+                        <div class="form-group"><label class="form-label">出生月份</label><select id="choiceMonth" class="form-input" required><option value="">请选择</option><script>document.write(Array.from({length:12},(_,i)=>`<option value="${i+1}">${i+1}月</option>`).join(''))</script></select></div>
+                    </div>
+                    <div class="form-group"><label class="form-label">性别</label><div class="flex gap-4"><label class="flex items-center gap-2 cursor-pointer"><input type="radio" name="choiceGender" value="男" class="form-radio" required><span class="font-song text-sm" style="color:rgba(100,180,255,.6)">男</span></label><label class="flex items-center gap-2 cursor-pointer"><input type="radio" name="choiceGender" value="女" class="form-radio"><span class="font-song text-sm" style="color:rgba(100,180,255,.6)">女</span></label></div></div>
+                    <div class="form-group"><label class="form-label">你面临的抉择</label><textarea id="choiceDesc" class="form-input" rows="3" placeholder="如：两份工作不知如何选择..." style="resize:vertical;min-height:60px" required></textarea></div>
+                    <div class="form-group"><label class="form-label">抉择类型</label><select id="choiceType" class="form-input" required><option value="">请选择</option><option value="工作选择">工作选择</option><option value="感情抉择">感情抉择</option><option value="搬迁移居">搬迁移居</option><option value="投资决策">投资决策</option><option value="人生方向">人生方向</option><option value="其他">其他</option></select></div>
+                    <button type="submit" class="btn-primary w-full">开始测算</button>
+                </form>
+                <div style="margin-top:2rem;padding-top:1.5rem;border-top:1px solid rgba(100,180,255,.08);text-align:center"><button onclick="Choice.showHistory()" style="background:none;border:none;color:rgba(100,180,255,.4);font-family:宋体;font-size:.8rem;cursor:pointer">查看历史记录 →</button></div>
+            </div>
+        </div>
+        <button class="btn-back" onclick="App.navigate('suiwen')"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"></path></svg>返回</button>
+    </section>
+
+    <!-- 设置弹窗 -->
+    <div id="modalSettings" class="modal hidden">
+        <div class="modal-box max-w-md">
+            <div class="modal-close" onclick="App.closeModal('settings')">&times;</div>
+            <h2 class="font-kai text-xl text-center mb-4" style="color:rgba(100,180,255,.9);letter-spacing:.3rem">系统设置</h2>
+            <div class="space-y-3">
+                <div class="form-group"><label class="form-label">OpenAI API Key</label><input type="password" id="cfgApiKey" class="form-input" placeholder="sk-..."><p class="font-song text-xs mt-1" style="color:rgba(100,180,255,.3)">密钥仅保存在本地浏览器</p></div>
+                <div class="form-group"><label class="form-label">API 接口地址</label><input type="text" id="cfgBaseUrl" class="form-input" placeholder="https://api.openai.com/v1"></div>
+                <div class="form-group"><label class="form-label">模型选择</label><select id="cfgModel" class="form-input" onchange="App.toggleCustomModel()"><option value="gpt-4o-mini">GPT-4o Mini</option><option value="gpt-4o">GPT-4o</option><option value="gpt-4-turbo">GPT-4 Turbo</option><option value="gpt-3.5-turbo">GPT-3.5 Turbo</option><option value="custom">自定义模型名...</option></select></div>
+                <div id="customModelWrap" class="form-group hidden"><label class="form-label">自定义模型名称</label><input type="text" id="cfgCustomModel" class="form-input" placeholder="如：gpt-4o-2024-05-13"></div>
+                <button onclick="App.testApi()" class="btn-ghost w-full mb-2">测试连接</button>
+                <button onclick="App.saveSettings()" class="btn-primary w-full">保存设置</button>
+                <div id="testResult" class="hidden mt-2 p-2 rounded-lg text-sm font-song"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 结果弹窗 -->
+    <div id="modalResult" class="modal hidden">
+        <div class="modal-box max-w-2xl">
+            <div class="modal-close" onclick="App.closeModal('result')">&times;</div>
+            <div id="resultBody"></div>
+        </div>
+    </div>
+
+    <!-- 历史弹窗 -->
+    <div id="modalHistory" class="modal hidden">
+        <div class="modal-box max-w-2xl">
+            <div class="modal-close" onclick="App.closeModal('history')">&times;</div>
+            <div id="historyBody"></div>
+        </div>
+    </div>
+
+    <!-- API加载提示 -->
+    <div id="loadingTip" class="fixed inset-0 z-[1000] flex items-center justify-center hidden" style="background:rgba(6,14,26,.85);backdrop-filter:blur(6px)">
+        <div style="background:rgba(10,22,40,.95);border:1px solid rgba(100,180,255,.15);border-radius:1rem;padding:2rem;text-align:center;max-width:300px">
+            <div class="spinner mb-3"></div>
+            <p id="loadingTipText" class="font-kai text-base" style="color:rgba(100,180,255,.8)">天机推演中...</p>
+            <p class="font-song text-xs mt-1" style="color:rgba(100,180,255,.3)">请耐心等待片刻</p>
+        </div>
+    </div>
+
+    <script src="js/storage.js"></script>
+    <script src="js/api.js"></script>
+    <script src="js/mingli.js"></script>
+    <script src="js/qianwen.js"></script>
+    <script src="js/modules.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
